@@ -1,6 +1,9 @@
 import java.util.Scanner;
 
 public class ZooManagement {
+
+    //Prosit1 Code
+  /*
     private int nbrCages = 20;
     private String zooName = "my zoo";
 
@@ -45,6 +48,27 @@ public class ZooManagement {
         nbrCages = inputNbr;
 
         sc.close();
+    }
+    */
+
+
+    //Prosit2 code
+    public static void main(String[] args) {
+        Zoo myZoo = new Zoo("My Zoo", "Tunis", 20);
+
+        Animal lion = new Animal("Felidae", "Simba", 5, true);
+        Animal elephant = new Animal("Elephantidae", "Dumbo", 10, true);
+        Animal snake = new Animal("Serpentes", "Kaa", 3, false);
+
+        myZoo.addAnimal(lion);
+        myZoo.addAnimal(elephant);
+        myZoo.addAnimal(snake);
+
+
+        myZoo.displayZoo();
+
+        System.out.println(myZoo);
+        System.out.println(lion);
     }
 }
 
