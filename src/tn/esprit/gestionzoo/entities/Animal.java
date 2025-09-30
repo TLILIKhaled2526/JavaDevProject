@@ -1,9 +1,20 @@
+package tn.esprit.gestionzoo.entities;
+
 public class Animal {
 
-        String family;
-        String name;
-        int age;
-        boolean isMammal;
+         String family;
+         //String name;
+         int age;
+         boolean isMammal;
+            private String name; // toujours private
+
+            public String getName() {
+                return name;
+            }
+
+            public void setName(String name) {
+                this.name = name;
+            }
 
         public Animal(String family, String name, int age, boolean isMammal) {
             this.family = family;
@@ -14,13 +25,12 @@ public class Animal {
 
         @Override
         public String toString() {
-            return "Animal [Family=" + family +
+            return "tn.esprit.gestionzoo.entities.Animal [Family=" + family +
                     ", Name=" + name +
                     ", Age=" + age +
                     ", IsMammal=" + isMammal + "]";
         }
 
-    // ✅ Vérifier unicité
     @Override
     public boolean equals(Object obj) {
         if (this == obj) return true;

@@ -1,3 +1,8 @@
+package tn.esprit.gestionzoo.main;
+import  tn.esprit.gestionzoo.entities.Animal;
+import  tn.esprit.gestionzoo.entities.Zoo;
+
+
 public class ZooManagement {
     /*
     #Prosit1 Code
@@ -6,7 +11,7 @@ public class ZooManagement {
     private String zooName = "my zoo";
 
     public static void main(String[] args) {
-        ZooManagement zoo = new ZooManagement();
+        tn.esprit.gestionzoo.main.ZooManagement zoo = new tn.esprit.gestionzoo.main.ZooManagement();
 
         zoo.displayInfo();
         zoo.getUserInput();
@@ -51,8 +56,8 @@ public class ZooManagement {
 
 
     public static void main(String[] args) {
-        Zoo myZoo = new Zoo("My Zoo", "Tunis", 20);
-        Animal lion = new Animal("Felidae", "Simba", 5, true);
+        Zoo myZoo = new Zoo("MyZoo", "Tunis", 20);
+        Animal lion = new Animal("Felidae", "Simba", -5, true);
         Animal elephant = new Animal("Elephantidae", "Dumbo", 10, true);
         Animal snake = new Animal("Serpentes", "Kaa", 3, false);
         myZoo.addAnimal(lion);
@@ -60,16 +65,16 @@ public class ZooManagement {
         myZoo.addAnimal(snake);
         myZoo.displayZoo();
         int index = myZoo.searchAnimal(lion);
-        System.out.println("Recherche de " + lion.name + " → index retourné = " + index);
+        System.out.println("Recherche de " + lion.getName() + " → index retourné = " + index);
         Animal lion2 = new Animal("Felidae", "Simba", 5, true);
         int index2 = myZoo.searchAnimal(lion2);
-        System.out.println("Recherche de " + lion2.name + " (nouvel objet identique) → index retourné = " + index2);
-        Zoo zoo1 = new Zoo("belvedere Zoo", "Tunis",25);
+        System.out.println("Recherche de " + lion2.getName() + " (nouvel objet identique) → index retourné = " + index2);
+        Zoo zoo1 = new Zoo("belvedere tn.esprit.gestionzoo.entities.Zoo", "Tunis",25);
         Zoo zoo2 = new Zoo("WildPark", "Gabes",25);
         Animal giraffe = new Animal("Giraffidae", "Melman", 7, true);
         zoo1.addAnimal(lion);
         zoo1.addAnimal(elephant);
-        zoo1.addAnimal(lion);
+        //zoo1.addAnimal(lion2);
         zoo1.removeAnimal(elephant);
         zoo2.addAnimal(giraffe);
         zoo1.listAnimals();
@@ -79,7 +84,7 @@ public class ZooManagement {
         System.out.println("Recherche de Simba dans zoo1 → indice = " + pos);
         System.out.println("Zoo1 plein ? " + zoo1.isZooFull());
         Zoo biggerZoo = Zoo.comparerZoo(zoo1, zoo2);
-        System.out.println("Le zoo avec le plus d’animaux est : " + biggerZoo.name);
+        System.out.println("Le zoo avec le plus d’animaux est : " + biggerZoo.getName());
     }
 
 }
