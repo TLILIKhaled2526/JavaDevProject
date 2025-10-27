@@ -1,6 +1,5 @@
 package tn.esprit.gestionzoo.main;
-import  tn.esprit.gestionzoo.entities.Animal;
-import  tn.esprit.gestionzoo.entities.Zoo;
+import tn.esprit.gestionzoo.entities.*;
 
 
 public class ZooManagement {
@@ -56,6 +55,7 @@ public class ZooManagement {
 
 
     public static void main(String[] args) {
+
         Zoo myZoo = new Zoo("MyZoo", "Tunis", 20);
         Animal lion = new Animal("Felidae", "Simba", -5, true);
         Animal elephant = new Animal("Elephantidae", "Dumbo", 10, true);
@@ -85,7 +85,47 @@ public class ZooManagement {
         System.out.println("Zoo1 plein ? " + zoo1.isZooFull());
         Zoo biggerZoo = Zoo.comparerZoo(zoo1, zoo2);
         System.out.println("Le zoo avec le plus d’animaux est : " + biggerZoo.getName());
+
+
+        Aquatic aquatic = new Aquatic("Mer");
+        Terrestrial terrestrial = new Terrestrial(4);
+        Dolphin dolphin = new Dolphin("Océan", 25.5f);
+        Penguin penguin = new Penguin("Antarctique", 50.2f);
+
+        System.out.println("Tous les animaux ont été créés avec succès !");
+        System.out.println(aquatic);
+        System.out.println(terrestrial);
+        System.out.println(dolphin);
+        System.out.println(penguin);
+        aquatic.swim();
+        dolphin.swim();
+        penguin.swim();
+
+
+        Aquatic[] aquaticAnimals = new Aquatic[10];
+
+        aquaticAnimals[0] = new Aquatic("Mer");
+        aquaticAnimals[1] = new Dolphin("Océan", 25.5f);
+        aquaticAnimals[2] = new Penguin("Pole Nord", 50.2f);
+
+        myZoo.addAquaticAnimal(aquaticAnimals[0]);
+        myZoo.addAquaticAnimal(aquaticAnimals[1]);
+        myZoo.addAquaticAnimal(aquaticAnimals[2]);
+        //myZoo.addAnimal(aquaticAnimals[3]);
+        //myZoo.addAnimal(aquaticAnimals[4]);
+
+        myZoo.addAquaticAnimal(new Dolphin("Mediterian", 30.5f));
+        myZoo.addAquaticAnimal(new Penguin("Antarctique", 45.0f));
+
+        myZoo.showAquaticAnimals();
+
+        System.out.println("\nProfondeur maximale des pingouins : " + myZoo.maxPenguinSwimmingDepth() + " m");
+
+        myZoo.displayNumberOfAquaticsByType();
+
     }
+
+
 
 }
 

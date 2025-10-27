@@ -6,9 +6,13 @@ public class Animal {
          //String name;
          int age;
          boolean isMammal;
-            private String name; // toujours private
+            private String name;
 
-            public String getName() {
+    public Animal() {
+
+    }
+
+    public String getName() {
                 return name;
             }
 

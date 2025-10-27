@@ -5,11 +5,15 @@ public class Zoo {
 
     private final int nbrCages;
     Animal[] animals;
-    //String name;
     String city;
     int currentNbrAnimals = 0;
     public static final int MAX_CAGES = 25;
-    private String name; // toujours private
+    private String name;
+
+    public Zoo(int nbrCages) {
+
+        this.nbrCages = nbrCages;
+    }
 
     public String getName() {
         return name;
@@ -42,13 +46,16 @@ public class Zoo {
     }
 
     public void displayZoo() {
+        System.out.println("\n======================================\n");
         System.out.println("tn.esprit.gestionzoo.entities.Zoo name: " + name +
                 ", City: " + city +
                 ", Number of cages: " + nbrCages +
                 ", Animals inside: " + currentNbrAnimals);
+        System.out.println("\n======================================\n");
         System.out.println("=== Liste des animaux ===");
         for (int i = 0; i < currentNbrAnimals; i++) {
-            System.out.println(animals[i]);
+            System.out.println("\nAnimal name : " + animals[i].getName() + "\nAnimal family : "+ "\nAnimal age : " + animals[i].age );
+            System.out.println("====================================");
         }
     }
 
@@ -140,9 +147,57 @@ public class Zoo {
                 "/" + MAX_CAGES + "]";
     }
 
+    private Aquatic[] aquaticAnimals = new Aquatic[10];
+    private int aquaticCount = 0;
+
+    public void addAquaticAnimal(Aquatic aquatic) {
+        if (aquaticCount < aquaticAnimals.length) {
+            aquaticAnimals[aquaticCount] = aquatic;
+            aquaticCount++;
+            System.out.println(aquatic + " ajouté au zoo !");
+        } else {
+            System.out.println("Le zoo est plein, impossible d'ajouter d'autres animaux aquatiques.");
+        }
+    }
+
+    public void showAquaticAnimals() {
+        System.out.println("\n======================================\n");
+        System.out.println("\nListe des animaux aquatiques du zoo :");
+        System.out.println("\n======================================\n");
+        for (int i = 0; i < aquaticCount; i++) {
+            System.out.println(aquaticAnimals[i]);
+            aquaticAnimals[i].swim();
+        }
+    }
 
 
+    public float maxPenguinSwimmingDepth() {
+        float maxDepth = 0.0f;
+        for (int i = 0; i < aquaticCount; i++) {
+            if (aquaticAnimals[i] instanceof Penguin) {
+                Penguin p = (Penguin) aquaticAnimals[i];
+                if (p.swimmingDepth > maxDepth) {
+                    maxDepth = p.swimmingDepth;
+                }
+            }
+        }
+        return maxDepth;
+    }
 
+    public void displayNumberOfAquaticsByType() {
+        int dolphinCount = 0;
+        int penguinCount = 0;
 
+        for (int i = 0; i < aquaticCount; i++) {
+            if (aquaticAnimals[i] instanceof Dolphin) {
+                dolphinCount++;
+            } else if (aquaticAnimals[i] instanceof Penguin) {
+                penguinCount++;
+            }
+        }
+
+        System.out.println("\nNombre de dauphins : " + dolphinCount);
+        System.out.println("Nombre de pingouins : " + penguinCount);
+    }
 
 }
